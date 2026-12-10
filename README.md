@@ -54,7 +54,7 @@ This repo has **no functional component**. All files under any ˋsrcˋ or ˋarch
 | `sustain goal` | Matches that `sustain` is followed by `goal` appear anywhere in the record. There might be an arbitrary number of (or `0`) symbols between the terms.    |
 | `"sustainabilty goal` | Matches the sequence **exactly**. This would match "un**sustainability goal**s". |
 | `" sustainability goal` | Matches the exact phrase `sustainability goal`. The leading space stands for the word boundary. This does not match "unsustainability goals" but "UN **sustainability goal**s" and "UN **sustainability goal** 16". |
-| `" sustainability goal "` | Matches the **exact phrase with word boundaries on both sides. This does not match "unsustainability goals" and "UN sustainability goals" but "UN **sustainability goal** 16". |
+| `" sustainability goal "` | Matches the **exact phrase with word boundaries** on both sides. This does not match "unsustainability goals" and "UN sustainability goals" but "UN **sustainability goal** 16". |
 | `sustain, goal` | Matches `sustain` or `goal` anywhere in the record, independently from each other. This matches if one of them is found. |
 
 
