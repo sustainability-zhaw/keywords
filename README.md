@@ -46,6 +46,25 @@ For English, each term is internally duplicated for UK and US-spelling. In the w
 
 This repo has **no functional component**. All files under any ˋsrcˋ or ˋarchˋ-folder are tagged for removal.
 
+## Keyword Syntax
+
+| Keyword | Result |
+| :--- | :--- |
+| `sustain` | Matches `sustain` anywhere in the record, such as in "un**sustain**able". |
+| `sustain goal` | Matches that `sustain` is followed by `goal` appear anywhere in the record. There might be an arbitrary number of (or `0`) symbols between the terms.    |
+| `"sustainabilty goal` | Matches the sequences **exactly**. This would match "un**sustainability goal**s". |
+| `" sustainability goal` | Matches the exact phrase `sustainability goal`. The leading space stands for the word boundary. This does not match "unsustainability goals" but "UN **sustainability goal**s" and "UN **sustainability goal** 16". |
+| `" sustainability goal "` | Matches the **exact phrase with word boundaries on both sides. This does not match "unsustainability goals" and "UN sustainability goals" but "UN **sustainability goal** 16". |
+| `sustain, goal` | Matches `sustain` or `goal` anywhere in the record, independently from each other. This matches if one of them is found. |
+
+
+- All double or multiple occurring white spaces or tabs are compressed into a single white space, both in the terms as in the records.
+- All leading whitespaces are ignored, unless they are behind a quote. 
+- Capitalisation is ignored. 
+- Word boundaries match leading or trailing whitespaces and dashes, beginning or end of the record, beginning or end of a line, ending in a non-character symbol.
+
+The indexer uses basic stemming for identifying plurals, however this is not always unreliable. 
+
 ## Usage
 
 This repo updates the index terms in the dashboard everytime a spreadsheet changes on the main branch. The new terms are automatically loaded via [the webhook service](https://github.com/sustainability-zhaw/keyword-webhook).
