@@ -51,11 +51,11 @@ This repo has **no functional component**. All files under any ˋsrcˋ or ˋarch
 | Keyword | Result |
 | :--- | :--- |
 | `sustain` | Matches `sustain` anywhere in the record, such as in "un**sustain**able". |
-| `sustain goal` | Matches that `sustain` is followed by `goal` appear anywhere in the record. There might be an arbitrary number of (or `0`) symbols between the terms.    |
+| `sustain goal` | Matches that `sustain` is followed by `goal` appear anywhere in the record. There might be an arbitrary number of (or `0`) symbols between the terms. Think of this as a syntactical **AND** operator. |
 | `"sustainabilty goal` | Matches the sequence **exactly**. This would match "un**sustainability goal**s". |
 | `" sustainability goal` | Matches the exact phrase `sustainability goal`. The leading space stands for the word boundary. This does not match "unsustainability goals" but "UN **sustainability goal**s" and "UN **sustainability goal** 16". |
 | `" sustainability goal "` | Matches the **exact phrase with word boundaries** on both sides. This does not match "unsustainability goals" and "UN sustainability goals" but "UN **sustainability goal** 16". |
-| `sustain, goal` | Matches `sustain` or `goal` anywhere in the record, independently from each other. This matches if one of them is found. |
+| `sustain, goal` | Matches `sustain` or `goal` anywhere in the record, independently from each other. This matches if one of them is found. Think of this as an syntactical **OR** operator. |
 
 
 - All double or multiple occurring white spaces or tabs are compressed into a single white space, both in the terms as in the records.
